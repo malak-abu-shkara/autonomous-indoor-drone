@@ -1,0 +1,57 @@
+%YAML:1.0
+# neo_calibrated.yaml  —  MEASURED camera numbers (calibrate_pipeline.py, 25 views,
+# error 1.73 px) through the real pipeline: Neo -> DJI Fly -> mirroring -> OBS -> crop.
+#  * video crop 1018x714 at x=110, y=3 (video_roi.txt)
+#  * fx/fy = 0.803 : OBS squeezes the picture sideways (matches the joystick-circle check)
+#  * FAST thresholds 20/7 : ignore faint corners (compression noise, overlay leftovers)
+
+File.version: "1.0"
+
+Camera.type: "PinHole"
+
+Camera1.fx: 562.9
+Camera1.fy: 701.3
+Camera1.cx: 516.5
+Camera1.cy: 358.2
+
+Camera1.k1: -0.0463
+Camera1.k2: 0.0067
+Camera1.p1: -0.0017
+Camera1.p2: 0.0012
+Camera1.k3: -0.0387
+
+Camera.width: 1018
+Camera.height: 714
+Camera.fps: 30
+Camera.RGB: 1
+
+# ORB Extractor — Nov 27 20:25: 2500 -> 1800 points, 10 -> 8 levels: fewer forced weak points
+#   (ORB spreads points over the whole picture, so with 2500 it also takes weak ones on the
+#   painted joystick circles and plain wall). Back to 2500/10 = the old file.
+# (old notes below)
+#   nFeatures  1500 -> 2500 : more points per frame = denser map = harder to lose
+#                             tracking and more map points for obstacle detection.
+#   iniThFAST  20 -> 10  and minThFAST 7 -> 4 : lower corner thresholds so ORB also
+#                             finds features on WEAKER-textured surfaces (plain-ish
+#                             walls, matte objects). minThFAST is the fallback the
+#                             extractor drops to when a cell has too few corners.
+#   nLevels    8 -> 10 : more image-pyramid scales = detect the same object well
+#                        both far away and up close (helps as you approach).
+# If the laptop gets slow / laggy, lower nFeatures back toward 1800-2000 first.
+ORBextractor.nFeatures: 1800
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+# Viewer (only used if the viewer is enabled)
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500.0

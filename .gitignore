@@ -1,0 +1,33 @@
+# build output
+build/
+build_vs2022/
+x64/
+.vs/
+*.exe
+*.obj
+*.pdb
+
+# Python
+__pycache__/
+*.pyc
+
+# models (download separately)
+*.onnx
+*.pt
+
+# flight outputs / logs
+*.ply
+*.csv
+*.jpg
+!docs/images/*.jpg
+map_snapshot*.txt
+nav_status.txt
+door_*.txt
+det_merged.txt
+doorway.json
+climb_ruler.json
+openings.json
+openings.png
+door_watch_frames/
+ui_samples/
+*.tmp

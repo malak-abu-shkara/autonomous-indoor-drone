@@ -11,11 +11,20 @@ At the end of either way, run `0_check_setup.bat`: it checks everything and says
 ## Part A — ready to run
 
 ### 1. Download the project
-1. On GitHub: **Code → Download ZIP**, and unzip it to a folder with no spaces and no non-English characters in the
-   path, e.g. `C:\Drone_SLAM`. (Or: `git clone https://github.com/malak-abu-shkara/autonomous-indoor-drone C:\Drone_SLAM`)
+We use `C:\Drone_SLAM` in all the commands below. Any other folder works too, as long as its full path has
+**no spaces and no non-English characters** (so avoid `Desktop` or `Downloads` if your Windows user name has them).
+
+1. On GitHub: **Code → Download ZIP** and unzip it.
+   - Windows unzips it into a **double folder**: `autonomous-indoor-drone-main\autonomous-indoor-drone-main\`.
+     Take the **inner** folder, move it to `C:\` and rename it to `Drone_SLAM`.
+   - Check: `C:\Drone_SLAM\README.md` and `C:\Drone_SLAM\0_check_setup.bat` must exist (not one folder deeper).
+   - Or, with git: `git clone https://github.com/malak-abu-shkara/autonomous-indoor-drone C:\Drone_SLAM`
 2. On GitHub, on the right: **Releases →** download `Drone_SLAM_Windows_ready.zip`
    (direct link: https://github.com/malak-abu-shkara/autonomous-indoor-drone/releases/download/v1.0/Drone_SLAM_Windows_ready.zip).
-3. Unzip it **into** `C:\Drone_SLAM`. Afterwards this file must exist:
+3. Unzip it **into** `C:\Drone_SLAM`: right-click the zip → **Extract All…** → change the path to exactly
+   `C:\Drone_SLAM` (Windows suggests `...\Drone_SLAM_Windows_ready`; delete that part) → **Extract**.
+   The zip already contains the `ORB_SLAM3\build_vs2022\Release\` folders, so they merge into the project.
+   Afterwards this file must exist:
    `C:\Drone_SLAM\ORB_SLAM3\build_vs2022\Release\mono_realtime_localization.exe`, with the DLLs next to it.
 
 The OpenCV, Pangolin, GLEW, Boost and OpenSSL DLLs are next to the exe, so **the libraries do not need to be

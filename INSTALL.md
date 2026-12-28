@@ -82,6 +82,11 @@ tracking more easily while the drone moves. Then:
 - close programs you do not need (browsers, IDEs, Android Studio);
 - if it is still slow, fly with a faster PC.
 
+Tested on:
+- **Flight laptop** (all our flights): Dell 14 Plus, Intel Core Ultra 9 288V, 32 GB RAM, Windows 11 64-bit.
+- **Second PC** (installed from this guide): HP laptop, Windows 10 64-bit. Everything runs, but frames were
+  slower (`SLOW FRAME` 340–700 ms).
+
 ---
 
 ## Part B — build from source (to change ORB-SLAM3)

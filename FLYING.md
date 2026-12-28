@@ -14,11 +14,9 @@ DJI Neo --WiFi--> phone (DJI Fly, joystick screen) --USB--> PC
 ```
 The drone has no SDK, so DJI Fly must stay on the **manual joystick screen** for the whole flight.
 
-**Hold the phone the same way round as we did.** In landscape, Android leaves an empty strip next to the front
-camera, so turning the phone 180° shifts the whole picture and the mask (`ui_mask.png`) no longer covers the
-DJI Fly buttons. Check in the OBS preview: the dark strip on the **left** of the phone picture must be the
-**narrow** one and the wider one on the right. If it is the other way round, turn the phone 180°
-(and keep auto-rotate on, so DJI Fly turns with it).
+**Hold the phone the same way round as we did: in landscape, with the USB port (the cable) on the right.**
+The mask (`ui_mask.png`) was made this way. With the phone turned 180° (USB port on the left) the DJI Fly
+buttons are no longer covered by the mask, even though the OBS picture looks almost the same.
 
 ## Safety
 - **Thumb near LAND** in DJI Fly during the whole flight. **Ctrl+C** in the mission window stops the commands; the

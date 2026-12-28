@@ -21,7 +21,8 @@ We use `C:\Drone_SLAM` in all the commands below. Any other folder works too, as
    - Or, with git: `git clone https://github.com/malak-abu-shkara/autonomous-indoor-drone C:\Drone_SLAM`
 2. On GitHub, on the right: **Releases →** download `Drone_SLAM_Windows_ready.zip`
    (direct link: https://github.com/malak-abu-shkara/autonomous-indoor-drone/releases/download/v1.0/Drone_SLAM_Windows_ready.zip).
-3. Unzip it **into** `C:\Drone_SLAM`: right-click the zip → **Extract All…** → change the path to exactly
+3. Unzip it **into the same project folder** (the one that has `README.md` and `0_check_setup.bat`; here `C:\Drone_SLAM`).
+   Both zips must end up in **one** folder: right-click the zip → **Extract All…** → change the path to exactly
    `C:\Drone_SLAM` (Windows suggests `...\Drone_SLAM_Windows_ready`; delete that part) → **Extract**.
    The zip already contains the `ORB_SLAM3\build_vs2022\Release\` folders, so they merge into the project.
    Afterwards this file must exist:

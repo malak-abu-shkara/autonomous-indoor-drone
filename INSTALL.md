@@ -47,16 +47,6 @@ Install (free, one minute): https://aka.ms/vs/17/release/vc_redist.x64.exe
 If `python --version` says *"Python was not found; run without arguments to install from the Microsoft Store"*,
 Python is not installed (or not in PATH). Do not use the Store: install it from python.org as above.
 
-**Already have Anaconda?** You can use it instead (Anaconda does not put Python in PATH, so the `.bat` files
-must be run from a terminal where the environment is active, not by double-click):
-```
-conda create -n drone python=3.12 -y
-conda activate drone
-cd C:\Drone_SLAM
-python -m pip install -r requirements.txt
-```
-Then, every time: open the **Anaconda Prompt** (or a VS Code terminal after `conda init powershell` once),
-run `conda activate drone`, `cd C:\Drone_SLAM`, and start the files by name, e.g. `.\0_check_setup.bat`.
 
 ### 4. scrcpy (phone screen on the PC) and ADB
 1. Download `scrcpy-win64-vX.Y.zip` from https://github.com/Genymobile/scrcpy/releases

@@ -21,7 +21,11 @@ The drone has no SDK, so DJI Fly must stay on the **manual joystick screen** for
 - **Steady light, no direct sun on white walls.**
 - The scripts never fly forward while SLAM is lost: they hover until it recovers.
 
-## Every flight (4 windows)
+## Every flight (each step in its own window)
+
+Every `.bat` keeps running until you close it, so **each one needs its own window**:
+double-click it in File Explorer (it opens its own window), or open a **new** Command Prompt for each one
+(`cd C:\Drone_SLAM` and then the file name). Keep all of them open during the flight.
 
 | # | What | How |
 |---|---|---|

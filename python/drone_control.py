@@ -63,16 +63,16 @@ HOLD_WORDS = {"hold", "long", "press", "longpress"}
 
 # ---------- ADB: found without PATH ----------
 def _find_adb():
-    """adb.exe: env ADB, the project's tools folder, scrcpy, Android SDK, then PATH."""
-    here = os.path.dirname(os.path.abspath(__file__))
-    cands = [os.environ.get("ADB", ""),
-             os.path.join(here, "..", "tools", "platform-tools", "adb.exe"),
-             os.path.join(here, "..", "tools", "scrcpy", "adb.exe"),
-             r"C:\scrcpy\adb.exe",
-             os.path.join(os.environ.get("LOCALAPPDATA", ""), "Android", "Sdk", "platform-tools", "adb.exe")]
+    """adb.exe: env ADB, then the adb next to scrcpy (the same one 1_start_phone_mirror.bat uses, so the two
+    never fight over the adb server), then tools\\platform-tools, Android SDK, then PATH."""
     import glob
-    cands += sorted(glob.glob(os.path.join(here, "..", "tools", "scrcpy*", "**", "adb.exe"), recursive=True))
-    cands += sorted(glob.glob(r"C:\scrcpy\**\adb.exe", recursive=True))
+    here = os.path.dirname(os.path.abspath(__file__))
+    cands = [os.environ.get("ADB", "")]
+    cands += sorted(glob.glob(os.path.join(here, "..", "tools", "**", "scrcpy.exe"), recursive=True))
+    cands += sorted(glob.glob(r"C:\scrcpy\**\scrcpy.exe", recursive=True))
+    cands = [cands[0]] + [os.path.join(os.path.dirname(c), "adb.exe") for c in cands[1:]]
+    cands += [os.path.join(here, "..", "tools", "platform-tools", "adb.exe"),
+              os.path.join(os.environ.get("LOCALAPPDATA", ""), "Android", "Sdk", "platform-tools", "adb.exe")]
     for c in cands:
         if c and os.path.isfile(c):
             return os.path.normpath(c)

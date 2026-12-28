@@ -35,7 +35,8 @@ installed and PATH does not need to be changed**.
 Install (free, one minute): https://aka.ms/vs/17/release/vc_redist.x64.exe
 
 ### 3. Python
-1. Install **Python 3.12 (64-bit)** from https://www.python.org/downloads/ and tick **"Add python.exe to PATH"**.
+1. Install **Python 3.12 (64-bit)**: https://www.python.org/downloads/release/python-31210/ → **Windows installer (64-bit)**.
+   In the first window tick **"Add python.exe to PATH"**, then **Install Now**. Open a **new** terminal afterwards.
 2. In PowerShell, in the project folder:
    ```
    cd C:\Drone_SLAM

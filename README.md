@@ -44,10 +44,10 @@ Graphs: [docs/graphs](docs/graphs). Every number above is computed from the CSV 
 ```
 README.md  REVIEWER_GUIDE.md  INSTALL.md  FLYING.md  NEW_ROOM.md
 0_check_setup.bat         checks that the PC is ready (Python, DLLs, ADB, camera)
-1_start_phone_mirror.bat  phone screen on the PC (scrcpy)
-2_start_slam.bat          SLAM                 (window 1)
-3_start_door_watch.bat    YOLO door watcher    (window 2)
-4_mission1.bat / 5_mission2.bat   the missions (window 3)
+1_start_phone_mirror.bat  phone screen on the PC (scrcpy)   (window 1)
+2_start_slam.bat          SLAM                             (window 2)
+3_start_door_watch.bat    YOLO door watcher                (window 3)
+4_mission1.bat / 5_mission2.bat   the missions             (window 4)
 requirements.txt          Python packages
 
 ORB_SLAM3/          ORB-SLAM3 with our changes + Windows build fixes (source, no build output)

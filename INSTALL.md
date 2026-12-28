@@ -73,6 +73,15 @@ Write that number in `config\camera_index.txt` (ours: `2`).
 
 Continue with [FLYING.md](FLYING.md).
 
+### Computer speed
+The program in the Release is the same on every PC; how fast it runs depends on the PC it **runs** on
+(processor, power mode, other programs). SLAM prints `SLOW FRAME: ... ms` whenever more than 150 ms pass
+between two frames. A few of these are normal; if most frames are slow (e.g. 300 ms and more), SLAM loses
+tracking more easily while the drone moves. Then:
+- plug the laptop in and set the Windows power mode to **Best performance**;
+- close programs you do not need (browsers, IDEs, Android Studio);
+- if it is still slow, fly with a faster PC.
+
 ---
 
 ## Part B — build from source (to change ORB-SLAM3)

@@ -30,7 +30,8 @@ Before the first flight: [INSTALL.md](INSTALL.md) done, and `0_check_setup.bat` 
 - **Start:** in the corridor, facing along it, hovering low.
 - **Leaving the corridor:** it turns toward the **furniture** it sees (TV, sofa, chair, table) and follows it in.
   A closed door is never the way.
-- **The scan:** first ~80° to the **LEFT**, then a full circle to the **RIGHT**. Keep room on both sides.
+- **In the living room:** it looks around (confirms the living room, finds the near sofa) and flies to the sofa.
+- **The scan (from the sofa):** first ~80° to the **LEFT**, then a full circle to the **RIGHT**. Keep room on both sides.
 
 ## At the end
 Land, then Ctrl+C in the SLAM window: it saves the map, path and objects (PLY files) and the flight log in

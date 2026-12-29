@@ -5,7 +5,7 @@
 ## Running it on your PC
 1. [INSTALL.md](INSTALL.md), **part A** (ready to run, no Visual Studio): download the repository and the zip from
    **Releases**, and unzip the zip into the repository folder. Then: Visual C++ Redistributable, Python and
-   `pip install -r requirements.txt`, scrcpy, OBS (import our scene), the phone.
+   `pip install -r requirements.txt`, scrcpy 4.1, OBS (import our scene), the phone.
 2. `0_check_setup.bat` — checks everything and says exactly what is missing.
 3. [FLYING.md](FLYING.md): `1_start_phone_mirror` → OBS Virtual Camera → `2_start_slam` → `3_start_door_watch` → `4_mission1`.
    They all run **at the same time**, each in its own window (plus OBS), and stay open during the flight.

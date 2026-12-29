@@ -95,6 +95,12 @@ try:
         fail("adb.exe not found -> unzip scrcpy into the tools folder (INSTALL.md, part A step 4)")
     else:
         ok(f"adb: {adb}")
+        import glob
+        scr = sorted(glob.glob(os.path.join(ROOT, "tools", "**", "scrcpy.exe"), recursive=True))
+        if len(scr) > 1:
+            warn("more than one scrcpy in tools -> keep only scrcpy-win64-v4.1")
+        elif scr and "v4.1" not in scr[0]:
+            warn("scrcpy is not version 4.1 -> the mask may not fit; use scrcpy-win64-v4.1 (INSTALL.md step 4)")
         out = subprocess.run([adb, "devices"], capture_output=True, text=True, timeout=15).stdout
         devs = [l.split("\t")[0] for l in out.splitlines()[1:] if l.endswith("\tdevice")]
         unauth = [l for l in out.splitlines()[1:] if "unauthorized" in l]

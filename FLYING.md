@@ -14,10 +14,11 @@ DJI Neo --WiFi--> phone (DJI Fly, joystick screen) --USB--> PC
 ```
 The drone has no SDK, so DJI Fly must stay on the **manual joystick screen** for the whole flight.
 
-**Check which way round to hold the phone.** In landscape, Android leaves an empty strip next to the front
-camera, so turning the phone 180° shifts the picture and the mask (`ui_mask.png`) may no longer cover the
-DJI Fly buttons. After starting SLAM, look at the MOSQUITO window: the DJI Fly buttons (take-off arrow,
-white record circle, camera switch) must not be visible. If they are, turn the phone 180° and look again.
+**Hold the phone in landscape with its USB port (the cable) on the left**, with scrcpy 4.1 as in INSTALL.md.
+In landscape, Android leaves an empty strip next to the front camera, so turning the phone 180° shifts the
+picture and the mask (`ui_mask.png`) no longer covers the DJI Fly buttons. Check after starting SLAM: in the
+MOSQUITO window the DJI Fly buttons (take-off arrow, white record circle, camera switch) must not be visible.
+If they are, turn the phone 180°.
 
 ## Safety
 - **Thumb near LAND** in DJI Fly during the whole flight. **Ctrl+C** in the mission window stops the commands; the

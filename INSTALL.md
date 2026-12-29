@@ -47,9 +47,10 @@ Install (free, one minute): https://aka.ms/vs/17/release/vc_redist.x64.exe
 
 
 ### 4. scrcpy (phone screen on the PC) and ADB
-1. Download `scrcpy-win64-vX.Y.zip` from https://github.com/Genymobile/scrcpy/releases
-2. Unzip it into `C:\Drone_SLAM\tools\` (this makes a folder like `tools\scrcpy-win64-v4.1`).
-   It contains `adb.exe` too; the code finds it by itself, no PATH needed.
+1. Download **exactly version 4.1**: https://github.com/Genymobile/scrcpy/releases/download/v4.1/scrcpy-win64-v4.1.zip
+   (not the newest one: other versions place the phone picture differently, and then the mask does not fit).
+2. Unzip it into `C:\Drone_SLAM\tools\`, so that `C:\Drone_SLAM\tools\scrcpy-win64-v4.1\scrcpy.exe` exists.
+   Keep only this one scrcpy folder in `tools`. It contains `adb.exe` too; the code finds it by itself, no PATH needed.
 
 ### 5. OBS Studio
 1. Install from https://obsproject.com

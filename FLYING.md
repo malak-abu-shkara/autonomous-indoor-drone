@@ -57,7 +57,8 @@ If it says `video_roi.txt does not fit` or `Mask DISABLED`, the OBS picture is d
 Start: room 1, an open spot, the door to the corridor open.
 1. Windows 1–4 are running.
 2. `4_mission1.bat` → it asks what to search for (e.g. `teddy bear`; ENTER = no search).
-3. Take off **by hand** in DJI Fly, switch to **manual control** (the joysticks appear), thumb near LAND → ENTER.
+3. Take off **by hand** in DJI Fly, switch to **manual control** (the joysticks appear), wait until SLAM is
+   **tracking** (green points in the MOSQUITO window, not `LOST`), thumb near LAND → ENTER.
 
 What happens: climb → full circle in the room (Ctrl+C once ends the circle early) → find the door with the camera →
 approach and fly through the door → room 2: scan and search → hover and leave a message for drone 2 (shown large on
@@ -70,7 +71,7 @@ Options: `4_mission1.bat --dry-run` (detects and prints only, never moves), `--n
 Start: in the corridor after door 2, facing along the corridor.
 1. Windows 1–4 are running.
 2. `5_mission2.bat` → it asks what to search for (ENTER = what drone 1 searched for).
-3. Take off by hand, manual control, hover low in the corridor → ENTER.
+3. Take off by hand, manual control, hover low in the corridor, SLAM tracking → ENTER.
 
 What happens: it leaves the corridor toward where the camera sees a room (TV, sofa, chair, table); a closed door is
 never taken as the way → scans in a big circle (`Release\scan_seen.csv`) → search result → hover.

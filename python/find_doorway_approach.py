@@ -31,7 +31,6 @@
 import argparse, json, math, os, sys, time
 import search_target as stg          # mission 1 SEARCHES too
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.expanduser("~/Desktop"))
 import numpy as np
 import room_map as rm
 import opening_detector as od

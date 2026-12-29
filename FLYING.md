@@ -79,6 +79,11 @@ Start: in the corridor after door 2, facing along the corridor.
 What happens: it leaves the corridor toward where the camera sees a room (TV, sofa, chair, table); a closed door is
 never taken as the way → scans in a big circle (`Release\scan_seen.csv`) → search result → hover.
 
+**Directions in mission 2:** at the end of the corridor it turns to the open side by itself (where it saw the room,
+or the side with fewer SLAM points). The scan in the living room is fixed: first about 16 steps to the **LEFT**
+(~80°), then a full circle to the **RIGHT** (clockwise, seen from above). Before the scan, make sure there is room
+on both sides, mostly on the right.
+
 Options: `--dry-run`, `--scan-only`, `--enter-only`, `--find chair`.
 
 ## At the end

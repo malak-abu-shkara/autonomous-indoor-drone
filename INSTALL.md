@@ -58,7 +58,9 @@ Install (free, one minute): https://aka.ms/vs/17/release/vc_redist.x64.exe
 3. **Scene Collection → Import →** choose `config\obs\Drone_SLAM_scene.json` → **Import**, then select **Drone_SLAM** in the Scene Collection menu.
    The scene has one source, `drone`: a **Window Capture** of the scrcpy window, **Stretch to bounds 1280x720**.
 4. If the window is not found (another phone): double-click `drone` → **Window** → choose the scrcpy window.
-5. **Start Virtual Camera** (bottom right).
+5. Under the preview, set the zoom menu to **Scale to Window**, so you see the whole phone picture.
+   (This changes only what you see in OBS, not the picture sent to SLAM.)
+6. **Start Virtual Camera** (bottom right).
 
 ### 6. The phone (once)
 1. **Developer options** (tap Build number 7 times) → **USB debugging = ON**.

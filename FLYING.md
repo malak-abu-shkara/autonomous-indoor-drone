@@ -55,6 +55,9 @@ If it says `video_roi.txt does not fit` or `Mask DISABLED`, the OBS picture is d
 
 ## Mission 1 (drone 1)
 Start: room 1, an open spot, the door to the corridor open.
+**The circle in room 1 turns to the RIGHT (clockwise, seen from above).** Start with free space on the drone's
+**right** side: a wall or furniture close on its right is where it will fly into. (The circle in room 2 picks the
+more open side by itself.)
 1. Windows 1–4 are running.
 2. `4_mission1.bat` → it asks what to search for (e.g. `teddy bear`; ENTER = no search).
 3. Take off **by hand** in DJI Fly, switch to **manual control** (the joysticks appear), wait until SLAM is

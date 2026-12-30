@@ -41,4 +41,4 @@ What the project does: [README.md](README.md).
 
 ## Results
 - **Graphs:** [docs/graphs](docs/graphs) (original ORB-SLAM3 vs. our code).
-- **Video:** a video of the missions, with the map and our measurements, will be added.
+- **Videos and maps:** the videos of the missions and the maps of the apartment will be added to [results](results).

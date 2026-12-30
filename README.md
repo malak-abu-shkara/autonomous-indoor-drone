@@ -47,7 +47,7 @@ The map is built during the flight: the code does not know the rooms in advance.
 
 ## Results
 - **Graphs:** [docs/graphs](docs/graphs) (original ORB-SLAM3 vs. our code).
-- **Video:** a video of the missions, with the map and our measurements, will be added.
+- **Videos and maps:** the videos of the missions and the maps of the apartment will be added to [results](results).
 
 ## Repository layout
 
@@ -61,6 +61,7 @@ The map is built during the flight: the code does not know the rooms in advance.
 | `config/` | Settings: camera number, crop (`video_roi.txt`), mask (`ui_mask.png`), camera calibration (`neo_calibrated.yaml`), OBS scene |
 | `setup/` | Tools to make the mask, crop, camera calibration and joystick positions again for other equipment |
 | `tools/` | The setup check and helper scripts |
+| `results/` | The videos of the missions and the maps of the apartment (will be added) |
 | `docs/` | Graphs (original ORB-SLAM3 vs. our code) and pictures of the mask |
 | `requirements.txt` | The Python packages to install with pip |
 

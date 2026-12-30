@@ -1,5 +1,5 @@
-# summarize_logs.py - the numbers in results/README.md, from the line_corners_log_*.csv files.
-#   python tools\summarize_logs.py results            (or any folder with logs, e.g. ...\Release)
+# summarize_logs.py - a summary of the line_corners_log_*.csv flight logs.
+#   python tools\summarize_logs.py <folder with logs>   (e.g. ORB_SLAM3\build_vs2022\Release)
 import csv, glob, os, sys
 
 folder = sys.argv[1] if len(sys.argv) > 1 else "."

@@ -24,7 +24,7 @@ Before the first flight: [INSTALL.md](INSTALL.md) done, and `0_check_setup.bat` 
 - **Start:** room 1, an open spot, the door open.
 - **The circle turns RIGHT (clockwise).** Start with open space on the drone's **right side** (no wall or furniture close on the right).
 - Climb → circle (Ctrl+C once = end the circle early) → finds the door with the camera → flies through →
-  room 2: flies toward the bed, climbs a little, looks left and right (no circle) → hover, message for drone 2.
+  room 2: flies toward the bed, climbs a little, looks left and right → hover, message for drone 2.
 - **Height:** when the room-1 circle ends (the drone hovers), the mission window asks for the height **H** that
   DJI Fly shows on the phone screen. Type it and press ENTER (it gives the map in metres).
 

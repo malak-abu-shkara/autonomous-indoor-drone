@@ -14,7 +14,7 @@ ORB_SLAM3/Thirdparty/g2o/bin/
 .vs/
 out/
 
-# the vocabulary is unpacked from ORBvoc.txt.tar.gz by 1_start_slam.bat (145 MB > GitHub limit)
+# the vocabulary is unpacked from ORBvoc.txt.tar.gz by 2_start_slam.bat (145 MB > GitHub limit)
 ORB_SLAM3/Vocabulary/ORBvoc.txt
 
 # models downloaded by ultralytics on the first run

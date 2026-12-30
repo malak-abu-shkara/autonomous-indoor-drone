@@ -27,7 +27,7 @@ if m is None: sys.exit("Cannot find " + MASK + " in this folder.")
 if e is None: sys.exit("Cannot find " + EXTRA + " in this folder.")
 if m.shape != e.shape:
     sys.exit("STOP: sizes are different. ui_mask.png is %dx%d, ui_mask_extra.png is %dx%d.\n"
-             "Send ui_mask.png to Claude." % (m.shape[1], m.shape[0], e.shape[1], e.shape[0]))
+             "Draw ui_mask_extra.png again at the size of ui_mask.png (see NEW_ROOM.md)." % (m.shape[1], m.shape[0], e.shape[1], e.shape[0]))
 
 if not os.path.exists(BACKUP):
     shutil.copy(MASK, BACKUP)

@@ -2,6 +2,9 @@
 
 What works anywhere as it is, and what to adjust for other equipment or another room.
 
+The `python` commands below run in a terminal in the project folder, after `.venv\Scripts\activate` (the project's
+Python, made by `SETUP_WINDOWS.cmd`).
+
 ## What is general (no changes needed)
 - **The SLAM improvements** (Weak Texture, line crossings, Line Map).
 - **The map is built during the flight.** The code does not know the apartment in advance: no walls, no door positions.

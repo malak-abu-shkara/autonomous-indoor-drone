@@ -6,7 +6,7 @@ The short version of the project: how to run it, and which code to read.
 What the project does: [README.md](README.md).
 
 ## Run it on your PC
-1. **Install** with [INSTALL.md](INSTALL.md), part A (ready to run, no Visual Studio).
+1. **Install** with [INSTALL.md](INSTALL.md), part A: Python 3.12, then `SETUP_WINDOWS.cmd` (no Visual Studio).
 2. **Check** with `0_check_setup.bat`: it says exactly what is missing.
 3. **Fly** with [FLYING.md](FLYING.md): `1_start_phone_mirror` → OBS Virtual Camera → `2_start_slam` →
    `3_start_door_watch` → `4_mission1`. Each runs in its own window, all at the same time.

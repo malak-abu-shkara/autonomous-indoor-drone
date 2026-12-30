@@ -46,6 +46,8 @@ Land, then Ctrl+C in the SLAM window: it saves the map, path and objects (PLY fi
 - `4_mission1.bat --dry-run` / `5_mission2.bat --dry-run` — the whole mission, no commands sent to the drone.
 - `python python\drone_control.py` → `test` — touches each joystick once (check the touches land on the joysticks).
 
+`python` commands: in a terminal in the project folder, first run `.venv\Scripts\activate` (the project's Python).
+
 ## If something is wrong
 | What you see | Fix |
 |---|---|

@@ -1,5 +1,5 @@
 # check_setup.py - checks that this computer has everything the project needs.
-# Run:  0_check_setup.bat   (or: python tools\check_setup.py)
+# Run:  0_check_setup.bat   (SETUP_WINDOWS.cmd also runs it at the end)
 # Every line is OK / WARN / FAIL, and every FAIL says what to do (see INSTALL.md).
 import importlib, os, shutil, subprocess, sys
 
@@ -22,22 +22,27 @@ def section(t): print(f"\n== {t} ==")
 section("Python")
 v = sys.version_info
 (ok if v >= (3, 9) else fail)(f"Python {v.major}.{v.minor}.{v.micro}  ({sys.executable})"
-                              + ("" if v >= (3, 9) else "  -> install Python 3.12"))
+                              + ("" if v >= (3, 9) else "  -> install Python 3.12, then run SETUP_WINDOWS.cmd"))
+venv = os.path.join(ROOT, ".venv")
+if os.path.normcase(os.path.abspath(sys.prefix)) == os.path.normcase(venv):
+    ok("the project's .venv")
+else:
+    warn("not running in the project's .venv -> run SETUP_WINDOWS.cmd (the .bat files then use .venv)")
 for mod, pipname in [("numpy", "numpy"), ("cv2", "opencv-python"), ("matplotlib", "matplotlib"),
                      ("torch", "torch"), ("ultralytics", "ultralytics")]:
     try:
         m = importlib.import_module(mod)
         ok(f"{pipname} {getattr(m, '__version__', '')}")
     except Exception as e:
-        fail(f"{pipname} missing ({e.__class__.__name__})  -> pip install -r requirements.txt")
+        fail(f"{pipname} missing ({e.__class__.__name__})  -> run SETUP_WINDOWS.cmd")
 
 section("SLAM program (ORB_SLAM3\\build_vs2022\\Release)")
 exe = os.path.join(REL, "mono_realtime_localization.exe")
 if os.path.isfile(exe):
     ok("mono_realtime_localization.exe")
 else:
-    fail("mono_realtime_localization.exe not found -> download the ready-to-run zip (INSTALL.md, part A) "
-         "or build it (INSTALL.md, part B)")
+    fail("mono_realtime_localization.exe not found -> run SETUP_WINDOWS.cmd "
+         "(or build it: INSTALL.md, part B)")
 dlls = ["opencv_world4130.dll", "glew32.dll", "pango_core.dll", "pango_display.dll", "pango_opengl.dll",
         "pango_windowing.dll", "pango_image.dll", "pango_vars.dll", "tinyobj.dll",
         "boost_serialization-vc145-mt-x64-1_91.dll", "libcrypto-3-x64.dll"]
@@ -71,10 +76,10 @@ sysdir = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32")
 if os.name == "nt":
     vc = [d for d in ("vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll") if not os.path.isfile(os.path.join(sysdir, d))]
     (fail if vc else ok)("Microsoft Visual C++ Redistributable (x64)" + (
-        f" missing {vc} -> install https://aka.ms/vs/17/release/vc_redist.x64.exe" if vc else ""))
+        f" missing {vc} -> run SETUP_WINDOWS.cmd (or install https://aka.ms/vs/17/release/vc_redist.x64.exe)" if vc else ""))
 voc = os.path.join(SLAM, "Vocabulary", "ORBvoc.txt")
 (ok if os.path.isfile(voc) else warn)("Vocabulary\\ORBvoc.txt" + ("" if os.path.isfile(voc) else
-                                     " not unpacked yet (2_start_slam.bat unpacks it the first time)"))
+                                     " not unpacked yet (SETUP_WINDOWS.cmd or 2_start_slam.bat unpacks it)"))
 for f in ("yolov8n.onnx", "coco.names"):
     there = os.path.isfile(os.path.join(SLAM, "models", "yolo", f))
     (ok if there else fail)(f"models\\yolo\\{f}" + ("" if there else " missing"))
@@ -92,7 +97,7 @@ try:
     import drone_control as dc
     adb = dc.ADB_EXE
     if adb == "adb" and not shutil.which("adb"):
-        fail("adb.exe not found -> unzip scrcpy into the tools folder (INSTALL.md, part A step 4)")
+        fail("adb.exe not found -> run SETUP_WINDOWS.cmd (it puts scrcpy 4.1 + adb in tools)")
     else:
         ok(f"adb: {adb}")
         import glob
@@ -100,7 +105,7 @@ try:
         if len(scr) > 1:
             warn("more than one scrcpy in tools -> keep only scrcpy-win64-v4.1")
         elif scr and "v4.1" not in scr[0]:
-            warn("scrcpy is not version 4.1 -> the mask may not fit; use scrcpy-win64-v4.1 (INSTALL.md step 4)")
+            warn("scrcpy is not version 4.1 -> the mask may not fit; use scrcpy-win64-v4.1 (SETUP_WINDOWS.cmd downloads it)")
         out = subprocess.run([adb, "devices"], capture_output=True, text=True, timeout=15).stdout
         devs = [l.split("\t")[0] for l in out.splitlines()[1:] if l.endswith("\tdevice")]
         unauth = [l for l in out.splitlines()[1:] if "unauthorized" in l]
@@ -129,7 +134,7 @@ try:
     else:
         warn("OBS Virtual Camera not in the list -> start OBS and press 'Start Virtual Camera'")
 except ImportError:
-    warn("pygrabber not installed (pip install pygrabber) - camera names cannot be listed; "
+    warn("pygrabber not installed (run SETUP_WINDOWS.cmd) - camera names cannot be listed; "
          "the OBS camera is usually index 1 or 2")
 except Exception as e:
     warn(f"cannot list cameras: {e}")

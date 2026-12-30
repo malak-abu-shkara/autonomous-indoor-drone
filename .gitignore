@@ -39,3 +39,7 @@ desktop.ini
 # flight output written next to the exe
 *.ply
 door_watch_frames*/
+
+# made by SETUP_WINDOWS.cmd on each computer
+.venv/
+tools/_downloads/

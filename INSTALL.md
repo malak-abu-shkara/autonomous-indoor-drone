@@ -11,57 +11,51 @@ Tested on: Dell 14 Plus, Intel Core Ultra 9 288V, 32 GB RAM, Windows 11 64-bit.
 
 ## Part A — ready to run
 
-The commands below use the folder `C:\Drone_SLAM`. Another folder is fine if its full path has **no spaces and no
-non-English characters**.
+Everything is installed **inside the project folder** by one file, `SETUP_WINDOWS.cmd`. The steps below use the
+folder `C:\Drone_SLAM`; another folder is fine if its full path has **no spaces and no non-English characters**.
 
 ### 1. Download the project
-1. On GitHub: **Code → Download ZIP**, unzip it.
-   Windows makes a **double folder** (`autonomous-indoor-drone-main\autonomous-indoor-drone-main\`): move the
-   **inner** folder to `C:\` and rename it `Drone_SLAM`.
-   Check: `C:\Drone_SLAM\README.md` exists.
-2. On GitHub: **Releases → v1.0 →** download `Drone_SLAM_Windows_ready.zip`
-   ([direct link](https://github.com/malak-abu-shkara/autonomous-indoor-drone/releases/download/v1.0/Drone_SLAM_Windows_ready.zip)).
-3. Unzip it **into the same folder**: right-click → **Extract All…** → path exactly `C:\Drone_SLAM` → **Extract**.
-   Check: `C:\Drone_SLAM\ORB_SLAM3\build_vs2022\Release\mono_realtime_localization.exe` exists.
+On GitHub: **Code → Download ZIP**, unzip it.
+Windows makes a **double folder** (`autonomous-indoor-drone-main\autonomous-indoor-drone-main\`): move the **inner**
+folder to `C:\` and rename it `Drone_SLAM`. Check: `C:\Drone_SLAM\README.md` exists.
 
-All the libraries (OpenCV, Pangolin, GLEW, Boost, OpenSSL) are DLLs next to the exe: nothing else to install, no PATH changes.
+### 2. Python 3.12
+Install **Python 3.12 (64-bit)**: https://www.python.org/downloads/release/python-31210/ → **Windows installer
+(64-bit)**. In the first window tick **"Add python.exe to PATH"** → **Install Now**.
+(The project was tested with 3.12; another version may not work with the package versions in `requirements.txt`.)
 
-### 2. Visual C++ Redistributable
-Install: https://aka.ms/vs/17/release/vc_redist.x64.exe
+### 3. Run `SETUP_WINDOWS.cmd`
+Double-click `C:\Drone_SLAM\SETUP_WINDOWS.cmd` (internet needed: about 1.5 GB, 15–30 minutes the first time).
+If Windows asks to allow an installation, press **Yes**. It does, in order:
 
-### 3. Python
-1. Install **Python 3.12 (64-bit)**: https://www.python.org/downloads/release/python-31210/ → **Windows installer (64-bit)**.
-   In the first window tick **"Add python.exe to PATH"** → **Install Now**.
-2. Open a **new** terminal and run:
-   ```
-   cd C:\Drone_SLAM
-   python -m pip install -r requirements.txt
-   ```
-   (a few minutes; the YOLOE model downloads by itself the first time `3_start_door_watch.bat` runs)
+| Step | What it does | Where |
+|---|---|---|
+| Python | Creates the project's own Python environment and installs the tested package versions (`requirements.txt`) | `.venv\` |
+| Visual C++, OBS | Installs them with winget, only if missing (no winget: it shows the download link) | Windows |
+| scrcpy 4.1 | Downloads it (the phone screen on the PC, with `adb`) | `tools\scrcpy-win64-v4.1\` |
+| SLAM program | Downloads the ready-to-run exe + DLLs (GitHub Release v1.0) | `ORB_SLAM3\build_vs2022\Release\` |
+| Vocabulary, YOLO | Unpacks `ORBvoc.txt` and downloads the YOLO models | `ORB_SLAM3\Vocabulary\`, `python\` |
+| Check | Runs `tools\check_setup.py` | |
 
-### 4. scrcpy 4.1 (the phone screen on the PC)
-1. Download **exactly version 4.1**: https://github.com/Genymobile/scrcpy/releases/download/v4.1/scrcpy-win64-v4.1.zip
-   (other versions place the phone picture differently, and the mask no longer fits).
-2. Unzip it into `C:\Drone_SLAM\tools\` → `C:\Drone_SLAM\tools\scrcpy-win64-v4.1\scrcpy.exe`.
-   Keep only this scrcpy folder there. It includes `adb.exe`; the code finds it by itself.
+It ends with `Result: 0 FAIL`. If it stops, the line starting with `***` says what to do; fix it and run it again
+(what is already there is kept). All the `.bat` files use this `.venv` by themselves.
 
-### 5. OBS Studio
-1. Install from https://obsproject.com
-2. **Settings → Video:** Base (Canvas) **1280x720**, Output **1280x720**, FPS **30**.
-3. **Scene Collection → Import →** `config\obs\Drone_SLAM_scene.json` → **Import**, then choose **Drone_SLAM** in the
+### 4. OBS Studio (once)
+1. **Settings → Video:** Base (Canvas) **1280x720**, Output **1280x720**, FPS **30**.
+2. **Scene Collection → Import →** `config\obs\Drone_SLAM_scene.json` → **Import**, then choose **Drone_SLAM** in the
    Scene Collection menu.
-4. With the phone mirror open (`1_start_phone_mirror.bat`), the source `drone` shows the phone screen.
+3. With the phone mirror open (`1_start_phone_mirror.bat`), the source `drone` shows the phone screen.
    If it is black: double-click `drone` → **Window** → choose the scrcpy window.
-5. Under the preview: zoom menu → **Scale to Window** (only changes the view in OBS).
-6. **Start Virtual Camera** (bottom right).
+4. Under the preview: zoom menu → **Scale to Window** (only changes the view in OBS).
+5. **Start Virtual Camera** (bottom right).
 
-### 6. The phone (once)
+### 5. The phone (once)
 1. **Developer options** (tap Build number 7 times) → **USB debugging = ON**.
 2. Connect the cable → accept **Allow USB debugging** → **Always**.
 3. While flying: **Do Not Disturb ON** (a pop-up notification can take the touches meant for the joysticks).
 
-### 7. Check
-Run `0_check_setup.bat`. All lines should be `OK`.
+### 6. Check
+With OBS open (Virtual Camera on) and the phone connected, run `0_check_setup.bat`. All lines should be `OK`.
 The camera line shows the number of the OBS Virtual Camera; write it in `config\camera_index.txt` (ours: `2`).
 
 Continue with [FLYING.md](FLYING.md).
@@ -130,7 +124,8 @@ There is no fixed path in the code: all library paths are given only in the cmak
 ```
 powershell -ExecutionPolicy Bypass -File ..\tools\copy_dlls.ps1 -OpenCV C:\opencv\build -Pangolin C:\Pangolin\build_release -Glew C:\glew\glew-2.1.0 -Vcpkg C:\vcpkg
 ```
-Then continue from part A, step 2 (Visual C++, Python, scrcpy, OBS, phone, check).
+Then continue from part A, step 2. `SETUP_WINDOWS.cmd` keeps the exe you built (it downloads the Release only when
+there is no exe).
 
 ### Common problems
 | Message | Fix |

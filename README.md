@@ -10,7 +10,7 @@ objects with **YOLO**, and flies the drone by touching the DJI Fly joysticks on 
 ## Where to start (new to the project)
 1. Read this page: what the drone does and how it works.
 2. Read [REVIEWER_GUIDE.md](REVIEWER_GUIDE.md): the short overview of the project and the code.
-3. Install with [INSTALL.md](INSTALL.md), part A (ready to run, no building).
+3. Install with [INSTALL.md](INSTALL.md), part A: Python 3.12, then `SETUP_WINDOWS.cmd` installs everything else.
 4. Run `0_check_setup.bat`: it checks the PC and says what is missing.
 5. Fly with [FLYING.md](FLYING.md).
 6. Different phone, PC or room? See [NEW_ROOM.md](NEW_ROOM.md).
@@ -53,6 +53,7 @@ The map is built during the flight: the code does not know the rooms in advance.
 
 | Path | What is in it |
 |---|---|
+| `SETUP_WINDOWS.cmd` | Installs everything the project needs into the project folder (run once) |
 | `0_check_setup.bat` | Checks that the PC is ready: Python packages, the program and its DLLs, ADB and the phone, the OBS camera |
 | `1_start_phone_mirror.bat` … `5_mission2.bat` | Start the system in order: phone mirror, SLAM, YOLO door watcher, mission 1 or 2 (one window each, see FLYING.md) |
 | `ORB_SLAM3/` | ORB-SLAM3 source code with our changes and the Windows build fixes |
@@ -63,11 +64,11 @@ The map is built during the flight: the code does not know the rooms in advance.
 | `tools/` | The setup check, and copying the DLLs next to the exe after a build |
 | `results/` | The videos of the missions and the maps of the apartment (will be added) |
 | `docs/` | Graphs (original ORB-SLAM3 vs. our code) and pictures of the mask |
-| `requirements.txt` | The Python packages to install with pip |
+| `requirements.txt` | The Python package versions (`SETUP_WINDOWS.cmd` installs them into `.venv`) |
 
 The ready-to-run program (exe + DLLs) is in **Releases**
-([v1.0](https://github.com/malak-abu-shkara/autonomous-indoor-drone/releases/tag/v1.0)), not in the source — see
-[INSTALL.md](INSTALL.md).
+([v1.0](https://github.com/malak-abu-shkara/autonomous-indoor-drone/releases/tag/v1.0)), not in the source;
+`SETUP_WINDOWS.cmd` downloads it (see [INSTALL.md](INSTALL.md)).
 
 ## Known limitations
 - **Light:** direct sunlight on a white wall makes tracking harder. Fly in steady light.

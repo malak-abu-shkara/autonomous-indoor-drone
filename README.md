@@ -60,7 +60,7 @@ The map is built during the flight: the code does not know the rooms in advance.
 | `python/` | The missions (circle, mission 1, mission 2), the YOLO door watcher, the search, and the drone control |
 | `config/` | Settings: camera number, crop (`video_roi.txt`), mask (`ui_mask.png`), camera calibration (`neo_calibrated.yaml`), OBS scene |
 | `setup/` | Tools to make the mask, crop, camera calibration and joystick positions again for other equipment |
-| `tools/` | The setup check and helper scripts |
+| `tools/` | The setup check, and copying the DLLs next to the exe after a build |
 | `results/` | The videos of the missions and the maps of the apartment (will be added) |
 | `docs/` | Graphs (original ORB-SLAM3 vs. our code) and pictures of the mask |
 | `requirements.txt` | The Python packages to install with pip |

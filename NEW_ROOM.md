@@ -1,17 +1,19 @@
-# Another phone, another PC, another room: what is general and what to adjust
+# Another phone, another PC, another room
 
-## What is general (works anywhere without changes)
-- **The SLAM improvements** (Weak Texture, line crossings, Line Map). Tested in two different rooms.
+What works anywhere as it is, and what to adjust for other equipment or another room.
+
+## What is general (no changes needed)
+- **The SLAM improvements** (Weak Texture, line crossings, Line Map).
 - **The map is built during the flight.** The code does not know the apartment in advance: no walls, no door positions.
-- **Finding the door:** YOLO detects an *open door* in any room.
+- **Finding the door:** by the camera (YOLO detects an *open door*), not from a known position.
 - **The search:** you type which object to search for (the 80 COCO classes, e.g. teddy bear, chair, tv).
 - **Paths:** there is no fixed path in the code; everything is found relative to the project folder.
 
 ## 1. Another phone: the joysticks
 The drone is flown by touching fixed places on the screen. Default: Samsung Galaxy S21 (screen 2400x1080).
 - **Same screen size:** nothing to do.
-- **Another screen size:** `drone_control.py` scales the points to the screen automatically and prints a message.
-  Calibrating is recommended:
+- **Another screen size:** `drone_control.py` scales the touch points to the new screen by itself and prints
+  `[sticks] ... stick points scaled`. For exact points, calibrate once:
   1. On the phone: **Developer options → Pointer location = ON**.
   2. In DJI Fly: the flight screen in manual control, phone in landscape.
   3. `python setup\calibrate_sticks.py`, and type X and Y of each joystick's centre and of its top end.

@@ -1,84 +1,80 @@
 # Final Project 3444 — Autonomous Indoor Drone: DJI Neo + ORB-SLAM3 + YOLO
 
-> **Short guide for reviewers and the supervisor:** [REVIEWER_GUIDE.md](REVIEWER_GUIDE.md) · Install on a new PC: [INSTALL.md](INSTALL.md) · Flying: [FLYING.md](FLYING.md)
+**Students:** Malak Abu Shkara ([@malak-abu-shkara](https://github.com/malak-abu-shkara)), Maisam Atamleh ([@MaisamAtamleh](https://github.com/MaisamAtamleh))
+**Supervisor:** Prof. Dan Feldman · Tel Aviv University
 
-**Students:** Malak Abu Shkara ([@malak-abu-shkara](https://github.com/malak-abu-shkara)), Maisam Atamleh ([@MaisamAtamleh](https://github.com/MaisamAtamleh)) · **Supervisor:** Prof. Dan Feldman · Tel Aviv University
+A DJI Neo drone flies by itself inside an **unknown apartment**, with **no SDK and no computer on the drone**.
+The PC sees through the drone's camera, builds a map with an **improved monocular ORB-SLAM3**, recognises doors and
+objects with **YOLO**, and flies the drone by touching the DJI Fly joysticks on the phone.
 
-Autonomous navigation of a **DJI Neo** drone inside an **unknown apartment**, **with no SDK and no computer on the drone**.
-The video goes from the drone to the phone (DJI Fly), from the phone to the PC (scrcpy → OBS Virtual Camera).
-The PC runs an **improved monocular ORB-SLAM3** and **YOLO**, and flies the drone by touching the DJI Fly virtual
-joysticks on the phone through **ADB**.
+## Where to start (new to the project)
+1. Read this page: what the drone does and how it works.
+2. Read [REVIEWER_GUIDE.md](REVIEWER_GUIDE.md): the short overview of the project and the code.
+3. Install with [INSTALL.md](INSTALL.md), part A (ready to run, no building).
+4. Run `0_check_setup.bat`: it checks the PC and says what is missing.
+5. Fly with [FLYING.md](FLYING.md).
+6. Different phone, PC or room? See [NEW_ROOM.md](NEW_ROOM.md).
+
+## The documents
+| File | What it contains |
+|---|---|
+| [REVIEWER_GUIDE.md](REVIEWER_GUIDE.md) | The short version for reviewers: how to run it and which code files to read |
+| [INSTALL.md](INSTALL.md) | Installing on a new PC: ready-to-run (part A) or building from source (part B) |
+| [FLYING.md](FLYING.md) | How to fly: our setup, the start order, mission 1 and mission 2, problems and fixes |
+| [NEW_ROOM.md](NEW_ROOM.md) | What works anywhere, and what to adjust for another phone, PC or room |
+
+## How it works
+1. Drone camera → phone (DJI Fly) → PC (scrcpy → OBS Virtual Camera).
+2. The PC crops the phone picture and masks the DJI Fly buttons.
+3. ORB-SLAM3 builds the map and tracks the drone's position; YOLO finds doors and objects.
+4. The mission code decides the next move and sends it as touches on the phone's joysticks (ADB).
 
 ## Missions
+- **Mission 1 (drone 1):** climbs, circles room 1 to map it, finds the open door, flies through it to room 2,
+  scans room 2, searches for an object we choose (e.g. *teddy bear*), and leaves a message for drone 2.
+- **Mission 2 (drone 2):** leaves the corridor toward the living room, scans it, and searches for the object.
 
-| | What the drone does |
-|---|---|
-| **Mission 1** (drone 1) | Climbs, flies a full circle in room 1 to map it, finds the open door with the camera, flies through it to the corridor and room 2, scans room 2, searches for an object we choose (e.g. *teddy bear*) and leaves a message for drone 2 |
-| **Mission 2** (drone 2) | Leaves the corridor toward the open space (living room), scans it in a circle and searches for the object |
+The map is built during the flight: the code does not know the rooms in advance.
 
-The map is **built during the flight**: the code does not know the rooms in advance. What depends on the
-equipment (phone, OBS) is kept in configuration files — see [NEW_ROOM.md](NEW_ROOM.md).
+## Our improvements to ORB-SLAM3
+- **Weak Texture:** in picture areas with no corners at all (a white wall), corners are searched again with lower
+  thresholds, so tracking does not get lost at plain walls.
+- **Line crossings:** extra keypoints where two straight lines cross (door frames, wall edges), inside and just
+  outside the picture.
+- **Line Map:** line crossings are matched directly between keyframes, which adds more map points from them.
+- **Video processing:** crop of the phone screen, a mask over the DJI Fly overlay, and camera calibration through
+  the whole video path, so SLAM does not lock onto the on-screen buttons.
 
-## Our improvements to ORB-SLAM3 and the results
-
-| Improvement | What it does | Measured result |
-|---|---|---|
-| **Weak Texture** | In picture cells with no corner at all (a white wall), FAST corners are searched again with lower thresholds (3, then 2) | Tracking during the circle in the room with the white wall: **61% → 100%**, 0 losses |
-| **Line crossings** | A keypoint at every crossing of two straight lines (LSD), inside and just outside the picture, with a descriptor built from the two lines | Points on plain doors and walls |
-| **Line Map** | Line crossings are matched directly between keyframes (without the ORB vocabulary), with an epipolar check | **2.6×** more map points from crossings, **1.8×** more tracked crossings |
-| Video processing | Crop of the phone screen, a mask that paints out the DJI Fly overlay, calibration through the whole video path | SLAM does not lock onto the joysticks |
-
-| Flight (file in `results/`) | Version | Tracking after start | Losses |
-|---|---|---|---|
-| `..._20261223_210052_OFF` | original ORB-SLAM3 | 60.6% | 1 (at the white wall, never recovered) |
-| `..._20261223_212438_OFF` | + Weak Texture | 100% | 0 |
-| `..._20261223_214244_ON` | + line crossings + Line Map | 100% | 0 |
-| `..._20261224_093130_ON` | **final code** | 100% | 0 |
-| `..._20261224_112357_ON` | **final code, second room** | 100% | 0 |
-
-Graphs: [docs/graphs](docs/graphs). Every number above is computed from the CSV logs in [results](results)
-(how: [results/README.md](results/README.md)).
+## Results
+- **Graphs:** [docs/graphs](docs/graphs) (original ORB-SLAM3 vs. our code).
+- **Video:** a video of the missions, with the map and our measurements, will be added.
 
 ## Repository layout
 
-```
-README.md  REVIEWER_GUIDE.md  INSTALL.md  FLYING.md  NEW_ROOM.md
-0_check_setup.bat         checks that the PC is ready (Python, DLLs, ADB, camera)
-1_start_phone_mirror.bat  phone screen on the PC (scrcpy)   (window 1)
-2_start_slam.bat          SLAM                             (window 2)
-3_start_door_watch.bat    YOLO door watcher                (window 3)
-4_mission1.bat / 5_mission2.bat   the missions             (window 4)
-requirements.txt          Python packages
+| Path | What is in it |
+|---|---|
+| `0_check_setup.bat` | Checks that the PC is ready: Python packages, the program and its DLLs, ADB and the phone, the OBS camera |
+| `1_start_phone_mirror.bat` … `5_mission2.bat` | Start the system in order: phone mirror, SLAM, YOLO door watcher, mission 1 or 2 (one window each, see FLYING.md) |
+| `ORB_SLAM3/` | ORB-SLAM3 source code with our changes and the Windows build fixes |
+| `ORB_SLAM3/Examples/Monocular/mono_realtime_localization.cc` | Our live program: SLAM + YOLO on the drone's video, and the files the missions read |
+| `python/` | The missions (circle, mission 1, mission 2), the YOLO door watcher, the search, and the drone control |
+| `config/` | Settings: camera number, crop (`video_roi.txt`), mask (`ui_mask.png`), camera calibration (`neo_calibrated.yaml`), OBS scene |
+| `setup/` | Tools to make the mask, crop, camera calibration and joystick positions again for other equipment |
+| `tools/` | The setup check and helper scripts |
+| `docs/` | Graphs (original ORB-SLAM3 vs. our code) and pictures of the mask |
+| `requirements.txt` | The Python packages to install with pip |
 
-ORB_SLAM3/          ORB-SLAM3 with our changes + Windows build fixes (source, no build output)
-  src/ include/     the files we changed: ORBextractor, ORBmatcher, LocalMapping, Frame, MapPoint
-  Examples/Monocular/mono_realtime_localization.cc   our program (live SLAM + YOLO + files for the missions)
-  models/yolo/      yolov8n.onnx, coco.names
-  Vocabulary/       ORBvoc.txt.tar.gz (unpacked automatically on the first run)
-python/             missions and drone control
-setup/              tools: overlay mask, crop, camera calibration, joystick calibration for a new phone
-config/             settings: camera_index.txt, run-time files for Release (yaml, mask), OBS scene
-tools/              check_setup.py, copy_dlls.ps1, summarize_logs.py
-results/            the flight logs behind the results
-docs/               graphs and pictures of the mask
-```
-
-The built program (exe + all DLLs) is **not in the source tree**. It is a zip file in this repository's
-**Releases** ([v1.0](https://github.com/malak-abu-shkara/autonomous-indoor-drone/releases/tag/v1.0)) — see [INSTALL.md](INSTALL.md).
+The ready-to-run program (exe + DLLs) is in **Releases**
+([v1.0](https://github.com/malak-abu-shkara/autonomous-indoor-drone/releases/tag/v1.0)), not in the source — see
+[INSTALL.md](INSTALL.md).
 
 ## Known limitations
-
-- **Light:** direct sunlight on a white wall makes tracking harder (we saw tracking losses at times of day when the
-  sun hit the wall). Use steady light without direct sun, and a full battery.
-- **Equipment:** the joystick positions, the crop and the mask are set for a Samsung Galaxy S21 and our OBS scene.
-  On other equipment, run the setup tools ([NEW_ROOM.md](NEW_ROOM.md)).
-- **Line Map:** our rooms have few line crossings compared with ORB points (about 3 against 150–300 per picture), so
-  its effect on overall tracking stability is small. Tracking at the white wall was saved mainly by Weak Texture.
-- **Tried and not kept:** a filter for points on the joysticks (overlay filter) and Line Map v2. Neither was stable in
-  every flight.
+- **Light:** direct sunlight on a white wall makes tracking harder. Fly in steady light.
+- **Equipment:** the joystick positions, crop and mask are set for a Samsung Galaxy S21 and our OBS scene. For other
+  equipment, see [NEW_ROOM.md](NEW_ROOM.md).
 
 ## License and note
-
 ORB-SLAM3 is distributed under GPLv3 (see `ORB_SLAM3/LICENSE`), and so are our changes to it.
-We designed, built and tested the system in real flights ourselves. We used an AI assistant (Claude) to help write
-and debug parts of the code; every part was tested by us on the drone.
+The idea, the system design, the experiments and all the flight tests are our own work. We used an AI assistant
+(Claude) as a programming aid, for example for debugging, the Windows build and the documentation; every change
+was checked by us in real flights.

@@ -1,91 +1,70 @@
 # Installing on a new PC (Windows 10/11, 64-bit)
 
-Two ways:
-- **Part A — ready to run (recommended).** No Visual Studio, no building. About 20 minutes.
-- **Part B — build from source.** Only for those who want to change the ORB-SLAM3 C++ code.
+- **Part A — ready to run (recommended):** no Visual Studio, no building.
+- **Part B — build from source:** only to change the ORB-SLAM3 C++ code.
 
-At the end of either way, run `0_check_setup.bat`: it checks everything and says what is missing.
+Both end with `0_check_setup.bat`, which checks everything and says what is missing.
+
+Tested on: Dell 14 Plus, Intel Core Ultra 9 288V, 32 GB RAM, Windows 11 64-bit.
 
 ---
 
 ## Part A — ready to run
 
+The commands below use the folder `C:\Drone_SLAM`. Another folder is fine if its full path has **no spaces and no
+non-English characters**.
+
 ### 1. Download the project
-We use `C:\Drone_SLAM` in all the commands below. Any other folder works too, as long as its full path has
-**no spaces and no non-English characters** (so avoid `Desktop` or `Downloads` if your Windows user name has them).
+1. On GitHub: **Code → Download ZIP**, unzip it.
+   Windows makes a **double folder** (`autonomous-indoor-drone-main\autonomous-indoor-drone-main\`): move the
+   **inner** folder to `C:\` and rename it `Drone_SLAM`.
+   Check: `C:\Drone_SLAM\README.md` exists.
+2. On GitHub: **Releases → v1.0 →** download `Drone_SLAM_Windows_ready.zip`
+   ([direct link](https://github.com/malak-abu-shkara/autonomous-indoor-drone/releases/download/v1.0/Drone_SLAM_Windows_ready.zip)).
+3. Unzip it **into the same folder**: right-click → **Extract All…** → path exactly `C:\Drone_SLAM` → **Extract**.
+   Check: `C:\Drone_SLAM\ORB_SLAM3\build_vs2022\Release\mono_realtime_localization.exe` exists.
 
-1. On GitHub: **Code → Download ZIP** and unzip it.
-   - Windows unzips it into a **double folder**: `autonomous-indoor-drone-main\autonomous-indoor-drone-main\`.
-     Take the **inner** folder, move it to `C:\` and rename it to `Drone_SLAM`.
-   - Check: `C:\Drone_SLAM\README.md` and `C:\Drone_SLAM\0_check_setup.bat` must exist (not one folder deeper).
-   - Or, with git: `git clone https://github.com/malak-abu-shkara/autonomous-indoor-drone C:\Drone_SLAM`
-2. On GitHub, on the right: **Releases →** download `Drone_SLAM_Windows_ready.zip`
-   (direct link: https://github.com/malak-abu-shkara/autonomous-indoor-drone/releases/download/v1.0/Drone_SLAM_Windows_ready.zip).
-3. Unzip it **into the same project folder** (the one that has `README.md` and `0_check_setup.bat`; here `C:\Drone_SLAM`).
-   Both zips must end up in **one** folder: right-click the zip → **Extract All…** → change the path to exactly
-   `C:\Drone_SLAM` (Windows suggests `...\Drone_SLAM_Windows_ready`; delete that part) → **Extract**.
-   The zip already contains the `ORB_SLAM3\build_vs2022\Release\` folders, so they merge into the project.
-   Afterwards this file must exist:
-   `C:\Drone_SLAM\ORB_SLAM3\build_vs2022\Release\mono_realtime_localization.exe`, with the DLLs next to it.
+All the libraries (OpenCV, Pangolin, GLEW, Boost, OpenSSL) are DLLs next to the exe: nothing else to install, no PATH changes.
 
-The OpenCV, Pangolin, GLEW, Boost and OpenSSL DLLs are next to the exe, so **the libraries do not need to be
-installed and PATH does not need to be changed**.
-
-### 2. Microsoft Visual C++ Redistributable
-Install (free, one minute): https://aka.ms/vs/17/release/vc_redist.x64.exe
+### 2. Visual C++ Redistributable
+Install: https://aka.ms/vs/17/release/vc_redist.x64.exe
 
 ### 3. Python
 1. Install **Python 3.12 (64-bit)**: https://www.python.org/downloads/release/python-31210/ → **Windows installer (64-bit)**.
-   In the first window tick **"Add python.exe to PATH"**, then **Install Now**. Open a **new** terminal afterwards.
-2. In PowerShell, in the project folder:
+   In the first window tick **"Add python.exe to PATH"** → **Install Now**.
+2. Open a **new** terminal and run:
    ```
    cd C:\Drone_SLAM
    python -m pip install -r requirements.txt
    ```
-   (installs numpy, opencv-python, matplotlib, ultralytics and torch; takes a few minutes)
-3. The first time `3_start_door_watch.bat` runs, ultralytics downloads the YOLOE model (internet needed once).
+   (a few minutes; the YOLOE model downloads by itself the first time `3_start_door_watch.bat` runs)
 
-
-### 4. scrcpy (phone screen on the PC) and ADB
+### 4. scrcpy 4.1 (the phone screen on the PC)
 1. Download **exactly version 4.1**: https://github.com/Genymobile/scrcpy/releases/download/v4.1/scrcpy-win64-v4.1.zip
-   (not the newest one: other versions place the phone picture differently, and then the mask does not fit).
-2. Unzip it into `C:\Drone_SLAM\tools\`, so that `C:\Drone_SLAM\tools\scrcpy-win64-v4.1\scrcpy.exe` exists.
-   Keep only this one scrcpy folder in `tools`. It contains `adb.exe` too; the code finds it by itself, no PATH needed.
+   (other versions place the phone picture differently, and the mask no longer fits).
+2. Unzip it into `C:\Drone_SLAM\tools\` → `C:\Drone_SLAM\tools\scrcpy-win64-v4.1\scrcpy.exe`.
+   Keep only this scrcpy folder there. It includes `adb.exe`; the code finds it by itself.
 
 ### 5. OBS Studio
 1. Install from https://obsproject.com
 2. **Settings → Video:** Base (Canvas) **1280x720**, Output **1280x720**, FPS **30**.
-3. **Scene Collection → Import →** choose `config\obs\Drone_SLAM_scene.json` → **Import**, then select **Drone_SLAM** in the Scene Collection menu.
-   The scene has one source, `drone`: a **Window Capture** of the scrcpy window, **Stretch to bounds 1280x720**.
-4. If the window is not found (another phone): double-click `drone` → **Window** → choose the scrcpy window.
-5. Under the preview, set the zoom menu to **Scale to Window**, so you see the whole phone picture.
-   (This changes only what you see in OBS, not the picture sent to SLAM.)
+3. **Scene Collection → Import →** `config\obs\Drone_SLAM_scene.json` → **Import**, then choose **Drone_SLAM** in the
+   Scene Collection menu.
+4. With the phone mirror open (`1_start_phone_mirror.bat`), the source `drone` shows the phone screen.
+   If it is black: double-click `drone` → **Window** → choose the scrcpy window.
+5. Under the preview: zoom menu → **Scale to Window** (only changes the view in OBS).
 6. **Start Virtual Camera** (bottom right).
 
 ### 6. The phone (once)
 1. **Developer options** (tap Build number 7 times) → **USB debugging = ON**.
-2. Connect it to the PC with a cable and accept "Allow USB debugging" with **Always**.
-3. Turn **Do Not Disturb ON** while flying: a pop-up notification can "touch" the screen instead of the code.
+2. Connect the cable → accept **Allow USB debugging** → **Always**.
+3. While flying: **Do Not Disturb ON** (a pop-up notification can take the touches meant for the joysticks).
 
 ### 7. Check
-```
-0_check_setup.bat
-```
-All lines should be `OK`. The camera line shows which number (index) is the OBS Virtual Camera.
-Write that number in `config\camera_index.txt` (ours: `2`).
+Run `0_check_setup.bat`. All lines should be `OK`.
+The camera line shows the number of the OBS Virtual Camera; write it in `config\camera_index.txt` (ours: `2`).
 
 Continue with [FLYING.md](FLYING.md).
-
-### Computer speed
-The program in the Release is the same on every PC; how fast it runs depends on the PC it **runs** on
-(processor, power mode, other programs). SLAM prints `SLOW FRAME: ... ms` whenever more than 150 ms pass
-between two frames. A few of these are normal; if most frames are slow (e.g. 300 ms and more), SLAM loses
-tracking more easily while the drone moves. Then:
-- plug the laptop in and set the Windows power mode to **Best performance**;
-- close programs you do not need (browsers, IDEs, Android Studio);
-- if it is still slow, fly with a faster PC.
-
-Tested on: Dell 14 Plus, Intel Core Ultra 9 288V, 32 GB RAM, Windows 11 64-bit (the laptop of all our flights).
 
 ---
 

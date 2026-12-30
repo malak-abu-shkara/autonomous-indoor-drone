@@ -2,37 +2,43 @@
 
 **Project 3444** · Students: Malak Abu Shkara, Maisam Atamleh · Supervisor: Prof. Dan Feldman · December 2026
 
-## Running it on your PC
-1. [INSTALL.md](INSTALL.md), **part A** (ready to run, no Visual Studio): download the repository and the zip from
-   **Releases**, and unzip the zip into the repository folder. Then: Visual C++ Redistributable, Python and
-   `pip install -r requirements.txt`, scrcpy 4.1, OBS (import our scene), the phone.
-2. `0_check_setup.bat` — checks everything and says exactly what is missing.
-3. [FLYING.md](FLYING.md): `1_start_phone_mirror` → OBS Virtual Camera → `2_start_slam` → `3_start_door_watch` → `4_mission1`.
-   They all run **at the same time**, each in its own window (plus OBS), and stay open during the flight.
+The short version of the project: how to run it, and which code to read.
+What the project does: [README.md](README.md).
 
-**Without flying:** `4_mission1.bat --dry-run` runs all the decisions without sending any command to the drone.
+## Run it on your PC
+1. **Install** with [INSTALL.md](INSTALL.md), part A (ready to run, no Visual Studio).
+2. **Check** with `0_check_setup.bat`: it says exactly what is missing.
+3. **Fly** with [FLYING.md](FLYING.md): `1_start_phone_mirror` → OBS Virtual Camera → `2_start_slam` →
+   `3_start_door_watch` → `4_mission1`. Each runs in its own window, all at the same time.
 
-**Other equipment:** calibrate another phone with `setup\calibrate_sticks.py`; for a different OBS layout see
-[NEW_ROOM.md](NEW_ROOM.md).
+**Without flying:** `4_mission1.bat --dry-run` runs the whole mission without sending any command to the drone.
 
-## What to read
+## What to read in the code
+
+### 1. Our changes to ORB-SLAM3 (folder `ORB_SLAM3/src/`)
+
 | File | What is in it |
 |---|---|
-| `ORB_SLAM3/src/ORBextractor.cc` | Weak Texture, and the line crossings (LSD, crossings inside and outside the picture, descriptor from the two lines) |
-| `ORB_SLAM3/src/ORBmatcher.cc` | Line Map: direct crossing-to-crossing matching with the epipolar check; crossings and ORB points kept apart during tracking |
-| `ORB_SLAM3/src/LocalMapping.cc` | Counter of the map points made from crossings |
-| `ORB_SLAM3/src/Frame.cc`, `include/Frame.h` | Widened search area for crossings outside the picture |
-| `ORB_SLAM3/Examples/Monocular/mono_realtime_localization.cc` | The program: live SLAM from OBS, crop and mask, YOLOv8 in the background, files for the missions (`nav_status.txt`, `map_snapshot.txt`) |
-| `python/autopilot_circle.py` | The circle in the room, with the safety rules |
-| `python/find_doorway_approach.py` | Mission 1 |
-| `python/mission2_route_search.py` | Mission 2 |
-| `python/drone_control.py` | Drone control: touches on the virtual joysticks through ADB |
+| `ORBextractor.cc` | **Weak Texture:** picture cells with no corner (e.g. a white wall) are searched again with lower FAST thresholds (3, then 2).<br>**Line crossings:** straight lines are found with LSD at half resolution; a keypoint is added where two lines cross, inside the picture and just outside it, with a descriptor built from the two lines. |
+| `ORBmatcher.cc` | **Line Map:** line crossings are matched directly between two keyframes (without the ORB vocabulary), checked with the epipolar line, and become new map points. During tracking, crossings and ORB points are matched separately. |
+| `LocalMapping.cc` | Counts the map points made from line crossings (written to the flight log). |
+| `Frame.cc` (+ `include/Frame.h`) | A wider search area for crossings just outside the picture border. |
+
+### 2. Our live program (folder `ORB_SLAM3/Examples/Monocular/`)
+
+| File | What is in it |
+|---|---|
+| `mono_realtime_localization.cc` | Reads the OBS Virtual Camera, crops the phone picture, paints out the DJI Fly overlay with the mask, runs ORB-SLAM3 and YOLOv8, shows the camera and the map, and writes the files the missions read (`nav_status.txt`: tracking, position, how close things are). |
+
+### 3. The missions (folder `python/`)
+
+| File | What is in it |
+|---|---|
+| `autopilot_circle.py` | The circle that maps the room. Safety: hovers when SLAM is not tracking, turns back to relocalise, turns away from something close ahead. |
+| `find_doorway_approach.py` | Mission 1: circle in room 1 → open door (YOLO) → through the door → room 2 → search → message for drone 2. |
+| `mission2_route_search.py` | Mission 2: out of the corridor toward the furniture → living room → scan → search. |
+| `drone_control.py` | Flies the drone: each command (forward, turn, up …) is a touch on the DJI Fly joysticks, sent with ADB. |
 
 ## Results
-The original ORB-SLAM3 lost tracking at the white wall and never recovered (60.6% of the time tracked). The final
-code: 100% tracking, no losses, in two different rooms. Line Map: 2.6× more map points from crossings and 1.8×
-more tracked crossings. Graphs in `docs/graphs`, flight logs in `results/`.
-
-## Known limitations
-Direct sunlight on a white wall makes tracking harder. The joystick positions, crop and mask are set for our
-equipment (tools are included to redo them). Details: [README.md](README.md#known-limitations).
+- **Graphs:** [docs/graphs](docs/graphs) (original ORB-SLAM3 vs. our code).
+- **Video:** a video of the missions, with the map and our measurements, will be added.

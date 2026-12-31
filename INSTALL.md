@@ -40,14 +40,21 @@ If Windows asks to allow an installation, press **Yes**. It does, in order:
 It ends with `Result: 0 FAIL`. If it stops, the line starting with `***` says what to do; fix it and run it again
 (what is already there is kept). All the `.bat` files use this `.venv` by themselves.
 
+<p><img src="docs/images/setup_windows_done.jpg" alt="The end of SETUP_WINDOWS.cmd: Result 0 FAIL" width="560"><br><em>The end of <code>SETUP_WINDOWS.cmd</code>. The one WARN here is only "no phone connected".</em></p>
+
 ### 4. OBS Studio (once)
 1. **Settings → Video:** Base (Canvas) **1280x720**, Output **1280x720**, FPS **30**.
+
+   <img src="docs/images/obs_settings_video.jpg" alt="OBS Settings, Video: 1280x720, 30 FPS" width="560">
+
 2. **Scene Collection → Import →** `config\obs\Drone_SLAM_scene.json` → **Import**, then choose **Drone_SLAM** in the
    Scene Collection menu.
 3. With the phone mirror open (`1_start_phone_mirror.bat`), the source `drone` shows the phone screen.
    If it is black: double-click `drone` → **Window** → choose the scrcpy window.
 4. Under the preview: zoom menu → **Scale to Window** (only changes the view in OBS).
 5. **Start Virtual Camera** (bottom right).
+
+<p><img src="docs/images/obs_scale_to_window_virtual_camera.jpg" alt="OBS ready" width="640"><br><em>OBS ready: the phone screen in the preview, <b>Scale to Window</b> under it, the Virtual Camera on (the button now says Stop Virtual Camera).</em></p>
 
 ### 5. The phone (once)
 1. **Developer options** (tap Build number 7 times) → **USB debugging = ON**.

@@ -10,6 +10,10 @@ Before the first flight: [INSTALL.md](INSTALL.md) done, and `0_check_setup.bat` 
 - **Safety:** thumb near LAND, full battery, 3–4 m free around the start, steady light. **Ctrl+C** in the mission
   window stops the commands (the drone hovers).
 
+<p><img src="docs/images/phone_usb_left.jpg" alt="Phone in landscape with the USB cable on the left" width="460"><br><em>The phone in landscape, USB cable on the <b>left</b>.</em></p>
+
+<p><img src="docs/images/djifly_manual_joysticks.jpg" alt="DJI Fly on the manual control screen, joysticks showing" width="560"><br><em>DJI Fly on the manual control screen: both joysticks showing.</em></p>
+
 ## Start (each file in its own window, all stay open)
 1. `1_start_phone_mirror.bat` — the phone screen opens on the PC.
 2. OBS → **Start Virtual Camera**.
@@ -19,6 +23,10 @@ Before the first flight: [INSTALL.md](INSTALL.md) done, and `0_check_setup.bat` 
 5. `4_mission1.bat` or `5_mission2.bat` — it asks what to search for (e.g. `teddy bear`), then waits.
 6. Take off **by hand**, manual control, wait until SLAM is **tracking** (green points, not `LOST`) → press
    **ENTER in the mission window**.
+
+<p><img src="docs/images/slam_tracking.jpg" alt="SLAM tracking: green points and the live map" width="640"><br><em>Tracking: green points on the picture, map points on the right → ENTER is OK.</em></p>
+
+<p><img src="docs/images/slam_start_not_tracking.jpg" alt="Not tracking yet: no green points, points 0" width="640"><br><em>Not tracking yet (just after take-off): no green points, <code>tracked points 0</code>, an empty map → do not press ENTER; wait until green points and map points appear.</em></p>
 
 ## Mission 1 (drone 1) — room 1 → door → room 2
 - **Start:** room 1, an open spot, the door open.
